@@ -30,6 +30,12 @@ class AppSettings(BaseSettings):
     log_level: str = Field(default="INFO", validation_alias="AI3D_LOG_LEVEL")
     llm_provider: str = Field(default="mock", validation_alias="AI3D_LLM_PROVIDER")
     data_dir: Path | None = Field(default=None, validation_alias="AI3D_DATA_DIR")
+    api_host: str = Field(default="127.0.0.1", validation_alias="AI3D_API_HOST")
+    api_port: int = Field(default=8000, ge=1, le=65_535, validation_alias="AI3D_API_PORT")
+    cors_origins: str = Field(
+        default="http://localhost:3000,http://127.0.0.1:3000",
+        validation_alias="AI3D_CORS_ORIGINS",
+    )
 
     deepseek_api_key: SecretStr | None = Field(default=None, validation_alias="DEEPSEEK_API_KEY")
     deepseek_base_url: str = Field(
@@ -49,6 +55,13 @@ class AppSettings(BaseSettings):
         if self.data_dir is not None:
             return self.data_dir.expanduser().resolve()
         return user_data_path("AI_3D_Talker", "AI_3D_Talker", ensure_exists=False)
+
+    @property
+    def resolved_cors_origins(self) -> list[str]:
+        """Return normalized browser origins without accepting wildcard credentials."""
+        return [
+            origin.strip().rstrip("/") for origin in self.cors_origins.split(",") if origin.strip()
+        ]
 
     def validate_selected_provider(self) -> None:
         """Validate only settings required by the selected provider."""

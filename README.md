@@ -4,8 +4,8 @@ AI_3D_Talker 是一个面向 Windows、Web 和移动端的可扩展 AI 助手项
 语音交互和 Unity 3D 数字人提供统一后端能力。
 
 当前已完成 DeepSeek/Mock 双 Provider、Agent 编排、FastAPI 服务、PySide6 Windows
-客户端、流式对话、停止生成、SQLite 历史记录和系统凭据库设置。Web 与手机端将通过
-共享 API 和响应式 PWA 客户端交付，不重复实现核心业务逻辑。
+客户端、响应式 Web/PWA、流式对话、SQLite 历史记录和系统凭据库设置。Windows、网页
+和手机浏览器复用同一个 Agent 与数据层，不重复实现核心业务逻辑。
 
 ![AI_3D_Talker Windows desktop preview](assets/screenshots/desktop-v0.1.png)
 
@@ -13,8 +13,9 @@ AI_3D_Talker 是一个面向 Windows、Web 和移动端的可扩展 AI 助手项
 
 - Python 版本：3.10.10
 - 工程布局：`src` layout
-- 已完成：Mock/DeepSeek、AgentFacade、FastAPI、PySide6、SQLite 和安全设置
-- 下一步：Web/PWA 客户端与 Windows 发布包
+- 已完成：Mock/DeepSeek、AgentFacade、FastAPI、PySide6、SQLite、安全设置和 Web/PWA
+- 质量门禁：Python 26 项测试，TypeScript 类型检查、ESLint、生产构建和 SSR 测试
+- 下一步：Windows 安装包、CI/CD 与公开演示部署
 - 项目进度：见 `docs/PROJECT_STATUS.md`
 
 ## 开发环境
@@ -36,6 +37,18 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 启动后可访问 `http://127.0.0.1:8000/docs` 查看交互式 API 文档。服务默认只监听本机，
 未加入身份认证前不得直接暴露到公网。
+
+启动响应式网页（需要 Node.js 22.13+）：
+
+```powershell
+.\scripts\setup_web.ps1
+.\scripts\run_api.ps1
+# 另开一个 PowerShell
+.\scripts\run_web.ps1
+```
+
+浏览器访问 `http://localhost:3000`。同一局域网手机调试方式见
+`docs/USER_GUIDE.md`，仅限可信网络。
 
 不得提交 `.env`、本地数据库、日志或模型权重。DeepSeek 配置请从 `.env.example` 创建
 本地 `.env`，真实 API 测试默认不会运行。

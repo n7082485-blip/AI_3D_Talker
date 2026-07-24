@@ -2,14 +2,17 @@
 
 import uvicorn
 
+from ai_3d_talker.infrastructure.config import load_settings
+
 
 def main() -> None:
-    """Run the development API server on localhost only."""
+    """Run the API server with environment-backed network settings."""
+    settings = load_settings()
     uvicorn.run(
         "ai_3d_talker.presentation.api.app:create_app",
         factory=True,
-        host="127.0.0.1",
-        port=8000,
+        host=settings.api_host,
+        port=settings.api_port,
     )
 
 

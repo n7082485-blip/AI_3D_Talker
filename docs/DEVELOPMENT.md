@@ -5,6 +5,7 @@
 - Windows 10/11 x64
 - CPython 3.10.10
 - Git for Windows
+- Node.js 22.13+（仅 Web/PWA 开发需要）
 
 当前机器的 Git 位于 `C:\Program Files\Git\cmd\git.exe`。若新终端无法直接识别 `git`，
 重启终端让 PATH 刷新，或使用该绝对路径。
@@ -42,7 +43,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\run.ps1
 ```
 
-当前 M1 只输出工程引导状态；正式 GUI 将在后续里程碑实现。
+该命令启动当前 PySide6 Windows 客户端。
 
 ## 本地 API
 
@@ -60,3 +61,19 @@ Set-ExecutionPolicy -Scope Process Bypass
 依赖后必须重新生成锁文件并运行完整质量检查。
 
 真实 DeepSeek API 测试必须使用 `live_api` 标记，默认测试流程排除该类测试。
+
+## Web/PWA
+
+```powershell
+.\scripts\setup_web.ps1
+.\scripts\test_all.ps1
+.\scripts\run_web.ps1
+```
+
+网页源码位于 `frontend/web`，使用 React、TypeScript 和 vinext。`test_all.ps1` 会依次执行
+Python 质量门禁、TypeScript 类型检查、ESLint、生产构建和服务端渲染测试。
+
+## 启动说明
+
+`run.ps1` 启动 PySide6 Windows 客户端；`run_api.ps1` 启动仅本机可访问的共享 API；
+`run_api_lan.ps1` 只用于同一可信局域网中的手机测试。

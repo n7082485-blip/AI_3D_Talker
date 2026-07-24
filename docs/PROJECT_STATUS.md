@@ -5,7 +5,7 @@
 ## 当前版本
 
 - 产品版本：0.1.0
-- 当前里程碑：M5 本地数据与安全设置（已完成）
+- 当前里程碑：M6 响应式 Web/PWA（已完成）
 
 ## 已完成
 
@@ -42,13 +42,22 @@
 - 已验证当前系统使用 Windows WinVaultKeyring 后端。
 - 已清理由测试配置缺陷产生的唯一测试会话记录。
 - M5 质量门禁通过：ruff、格式、mypy 和 25 个 pytest 测试。
+- 已实现 React/TypeScript 响应式 Web/PWA，共用版本化 FastAPI API。
+- 已实现浏览器 SSE 流式聊天、停止生成、会话创建/切换和连接状态。
+- 已加入 PWA manifest、Service Worker 和 192/512 像素产品图标。
+- API 已加入可配置 CORS、本机默认监听和显式局域网调试入口。
+- 已完成真实进程联调：网页、健康检查、CORS 预检和中文 SSE 全部通过。
+- 已完成 1440×900 桌面与 390×844 手机浏览器验收；手机端无横向溢出，侧栏可开合。
+- 浏览器验收产生的测试会话已从持久化数据库删除。
+- M6 质量门禁通过：ruff、格式、mypy、26 个 pytest、TypeScript、ESLint、生产构建和 SSR 测试。
 
 ## 已知限制
 
-- 当前已具备可持久化 Windows 产品和共享 API，尚未实现 Web/PWA 界面与安装包。
+- 当前具备可持久化 Windows 与 Web/PWA 产品，尚未生成 Windows 安装包。
+- 手机端目前是响应式 PWA，需要能访问 Python Agent API；尚未提供公网认证部署。
 - 当前 Codex 进程未继承 Git PATH，工程操作暂时使用 Git 的绝对路径。
 - 尚未创建远端 GitHub 仓库；在 V1 功能和 README 达到展示标准前不推送。
 
 ## 下一里程碑
 
-M6：响应式 Web/PWA 客户端，复用 `/api/v1` 服务并完成手机尺寸验收。
+M7：Windows 可执行程序/安装包、GitHub Actions 质量流水线与可复现发布流程。
