@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-3d-talker"
+version = "0.1.0"
+description = "A modular, multi-client AI assistant foundation for a future real-time 3D digital human."
+readme = "README.md"
+requires-python = "==3.10.*"
+license = { text = "MIT" }
+authors = [{ name = "AI_3D_Talker contributors" }]
+dependencies = [
+    "fastapi>=0.115,<1",
+    "httpx>=0.27,<1",
+    "openai>=1,<3",
+    "platformdirs>=4,<5",
+    "pydantic-settings>=2,<3",
+    "PySide6>=6.7,<7",
+    "uvicorn[standard]>=0.34,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.14,<2",
+    "pip-tools>=7.4,<8",
+    "pytest>=8,<10",
+    "pytest-cov>=6,<8",
+    "pytest-qt>=4.4,<5",
+    "ruff>=0.9,<1",
+    "typing-extensions>=4.12,<5",
+]
+build = ["pyinstaller>=6,<7"]
+
+[project.scripts]
+ai-3d-talker = "ai_3d_talker.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-config --strict-markers"
+markers = [
+    "integration: integration tests that may use local services",
+    "live_api: opt-in tests that call a paid external API",
+    "ui: Qt user-interface tests",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src", "tests"]
+
+[tool.coverage.run]
+source = ["ai_3d_talker"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

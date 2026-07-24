@@ -1,0 +1,52 @@
+# 开发指南
+
+## 前置条件
+
+- Windows 10/11 x64
+- CPython 3.10.10
+- Git for Windows
+
+当前机器的 Git 位于 `C:\Program Files\Git\cmd\git.exe`。若新终端无法直接识别 `git`，
+重启终端让 PATH 刷新，或使用该绝对路径。
+
+## 环境初始化
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\setup.ps1
+```
+
+脚本只创建项目内 `.venv`，不会修改系统 Python 或全局 pip 配置。
+
+若 Python 3.10.10 自带的旧版 pip 无法使用系统 TLS，初始化脚本会通过 Windows HTTPS
+读取官方 PyPI 元数据、校验下载 wheel 的 SHA256 后升级项目虚拟环境中的 pip。下载的
+引导文件保存在被 Git 忽略的 `work/` 目录中。
+
+## 质量检查
+
+```powershell
+.\scripts\test.ps1
+```
+
+等价的显式命令：
+
+```powershell
+.\.venv\Scripts\python.exe -m ruff check src tests
+.\.venv\Scripts\python.exe -m mypy src tests
+.\.venv\Scripts\python.exe -m pytest
+```
+
+## 启动
+
+```powershell
+.\scripts\run.ps1
+```
+
+当前 M1 只输出工程引导状态；正式 GUI 将在后续里程碑实现。
+
+## 依赖管理
+
+直接依赖在 `pyproject.toml` 中维护，经过解析的完整版本写入 `requirements.lock`。修改
+依赖后必须重新生成锁文件并运行完整质量检查。
+
+真实 DeepSeek API 测试必须使用 `live_api` 标记，默认测试流程排除该类测试。

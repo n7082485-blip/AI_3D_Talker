@@ -1,0 +1,40 @@
+# AI_3D_Talker
+
+AI_3D_Talker 是一个面向 Windows、Web 和移动端的可扩展 AI 助手项目，并为后续实时
+语音交互和 Unity 3D 数字人提供统一后端能力。
+
+当前处于 V1.0 的工程初始化阶段。V1 将交付 DeepSeek/Mock 双 Provider、Agent 编排、
+FastAPI 服务、PySide6 Windows 客户端、流式对话和本地会话历史。Web 与手机端将在
+共享 API 稳定后通过 PWA 客户端交付，不重复实现核心业务逻辑。
+
+## 当前状态
+
+- Python 版本：3.10.10
+- 工程布局：`src` layout
+- 本轮目标：M0 环境审计与 M1 项目骨架
+- 项目进度：见 `docs/PROJECT_STATUS.md`
+
+## 开发环境
+
+在 Windows PowerShell 中运行：
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\setup.ps1
+.\scripts\test.ps1
+.\scripts\run.ps1
+```
+
+不得提交 `.env`、本地数据库、日志或模型权重。DeepSeek 配置请从 `.env.example` 创建
+本地 `.env`，真实 API 测试默认不会运行。
+
+## 文档
+
+- 产品范围：`docs/product/PRD.md`
+- 系统架构：`docs/architecture/ARCHITECTURE.md`
+- 开发指南：`docs/DEVELOPMENT.md`
+- 项目状态：`docs/PROJECT_STATUS.md`
+
+## License
+
+项目自身代码使用 MIT License。第三方模型、数据、素材和组件适用各自许可证。
