@@ -27,3 +27,49 @@ jobs:
         run: python -m mypy src tests
       - name: Pytest
         run: python -m pytest -m "not live_api"
+
+  web-quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/web/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Typecheck and lint
+        run: |
+          npm run typecheck
+          npm run lint
+      - name: Production build and SSR test
+        run: |
+          npm run build
+          npm test
+
+  windows-package:
+    needs: [windows-quality, web-quality]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10.10"
+          cache: pip
+      - name: Install locked build dependencies
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install --upgrade pip
+          .\.venv\Scripts\python.exe -m pip install --requirement requirements-build.lock
+          .\.venv\Scripts\python.exe -m pip install --editable . --no-deps
+      - name: Build portable Windows package
+        run: .\scripts\package_windows.ps1 -SkipSmokeTest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AI_3D_Talker-windows-x64
+          path: release/AI_3D_Talker-*.zip*
+          if-no-files-found: error

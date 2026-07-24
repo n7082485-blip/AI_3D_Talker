@@ -1,0 +1,31 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10.10"
+          cache: pip
+      - name: Install locked build dependencies
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install --upgrade pip
+          .\.venv\Scripts\python.exe -m pip install --requirement requirements-build.lock
+          .\.venv\Scripts\python.exe -m pip install --editable . --no-deps
+      - name: Build portable package
+        run: .\scripts\package_windows.ps1 -SkipSmokeTest
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME release/*.zip release/*.sha256 --generate-notes --verify-tag

@@ -77,3 +77,14 @@ Python 质量门禁、TypeScript 类型检查、ESLint、生产构建和服务�
 
 `run.ps1` 启动 PySide6 Windows 客户端；`run_api.ps1` 启动仅本机可访问的共享 API；
 `run_api_lan.ps1` 只用于同一可信局域网中的手机测试。
+
+## Windows 发布构建
+
+```powershell
+.\scripts\setup_build.ps1
+.\scripts\package_windows.ps1
+```
+
+构建脚本只清理项目内的 `release/` 和 `work/pyinstaller/`，随后生成 onedir 便携包、执行
+三秒启动冒烟测试、压缩 ZIP 并生成 SHA-256。CI 环境可用 `-SkipSmokeTest` 跳过 GUI
+启动，但本地发布前必须执行完整冒烟测试。

@@ -5,7 +5,7 @@
 ## 当前版本
 
 - 产品版本：0.1.0
-- 当前里程碑：M6 响应式 Web/PWA（已完成）
+- 当前里程碑：M7 可复现 Windows 发布（已完成）
 
 ## 已完成
 
@@ -50,14 +50,19 @@
 - 已完成 1440×900 桌面与 390×844 手机浏览器验收；手机端无横向溢出，侧栏可开合。
 - 浏览器验收产生的测试会话已从持久化数据库删除。
 - M6 质量门禁通过：ruff、格式、mypy、26 个 pytest、TypeScript、ESLint、生产构建和 SSR 测试。
+- 已锁定独立 Windows 构建依赖并建立 PyInstaller onedir 配置。
+- 已生成带产品图标、版本资源、README 和 License 的 Windows x64 便携包。
+- 已完成打包程序隐藏启动冒烟测试，发布 ZIP 约 53 MB。
+- 已生成并复核发布包 SHA-256 校验文件。
+- GitHub Actions 已覆盖 Python、Web、Windows 打包及 `v*` 标签自动 Release。
 
 ## 已知限制
 
-- 当前具备可持久化 Windows 与 Web/PWA 产品，尚未生成 Windows 安装包。
+- 当前提供免安装便携 ZIP，尚未提供代码签名或传统安装向导。
 - 手机端目前是响应式 PWA，需要能访问 Python Agent API；尚未提供公网认证部署。
 - 当前 Codex 进程未继承 Git PATH，工程操作暂时使用 Git 的绝对路径。
 - 尚未创建远端 GitHub 仓库；在 V1 功能和 README 达到展示标准前不推送。
 
 ## 下一里程碑
 
-M7：Windows 可执行程序/安装包、GitHub Actions 质量流水线与可复现发布流程。
+M8：GitHub 项目治理、覆盖率门禁、API 契约完善和公开仓库发布准备。

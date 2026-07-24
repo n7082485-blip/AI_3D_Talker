@@ -16,9 +16,11 @@ htmlcov/
 # Build outputs
 build/
 dist/
+release/
 work/
 *.egg-info/
 *.spec
+!packaging/windows/*.spec
 
 # Runtime data
 *.log
