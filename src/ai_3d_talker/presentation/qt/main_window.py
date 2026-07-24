@@ -7,6 +7,7 @@ from enum import Enum
 from PySide6.QtCore import Qt, QThread, Slot
 from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import (
+    QDialog,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -22,6 +23,8 @@ from PySide6.QtWidgets import (
 
 from ai_3d_talker.application import AgentFacade
 from ai_3d_talker.domain.entities import MessageRole
+from ai_3d_talker.infrastructure.config import AppSettings, UserSettingsStore
+from ai_3d_talker.presentation.qt.settings_dialog import SettingsDialog
 from ai_3d_talker.presentation.qt.widgets import ChatBubble, ChatTranscript, MessageInput
 from ai_3d_talker.presentation.qt.workers import ChatWorker
 
@@ -35,9 +38,18 @@ class ChatUiState(str, Enum):
 class MainWindow(QMainWindow):
     """A responsive desktop shell that delegates all model work to AgentFacade."""
 
-    def __init__(self, agent: AgentFacade, parent: QWidget | None = None) -> None:
+    def __init__(
+        self,
+        agent: AgentFacade,
+        *,
+        settings: AppSettings | None = None,
+        settings_store: UserSettingsStore | None = None,
+        parent: QWidget | None = None,
+    ) -> None:
         super().__init__(parent)
         self._agent = agent
+        self._settings = settings
+        self._settings_store = settings_store
         self._state = ChatUiState.IDLE
         self._current_conversation_id = ""
         self._active_thread: QThread | None = None
@@ -53,7 +65,12 @@ class MainWindow(QMainWindow):
         self._build_ui()
         self._apply_style()
 
-        conversation = self._agent.create_conversation()
+        existing_conversations = self._agent.list_conversations()
+        conversation = (
+            self._agent.get_conversation(existing_conversations[0].id)
+            if existing_conversations
+            else self._agent.create_conversation()
+        )
         self._current_conversation_id = conversation.id
         self._refresh_conversations(conversation.id)
         self._load_conversation(conversation.id)
@@ -90,16 +107,30 @@ class MainWindow(QMainWindow):
         subtitle.setObjectName("subtitle")
         self.new_chat_button = QPushButton("＋  新建对话", sidebar)
         self.new_chat_button.setObjectName("primaryButton")
+        self.settings_button = QPushButton("⚙  模型设置", sidebar)
+        self.settings_button.setObjectName("secondaryButton")
+        self.settings_button.setEnabled(
+            self._settings is not None and self._settings_store is not None
+        )
         self.session_list = QListWidget(sidebar)
         self.session_list.setObjectName("sessionList")
         self.session_list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        history_actions = QHBoxLayout()
+        self.delete_chat_button = QPushButton("删除当前", sidebar)
+        self.delete_chat_button.setObjectName("dangerTextButton")
+        self.clear_history_button = QPushButton("清空记录", sidebar)
+        self.clear_history_button.setObjectName("dangerTextButton")
+        history_actions.addWidget(self.delete_chat_button)
+        history_actions.addWidget(self.clear_history_button)
 
         sidebar_layout.addWidget(brand)
         sidebar_layout.addWidget(subtitle)
         sidebar_layout.addSpacing(12)
         sidebar_layout.addWidget(self.new_chat_button)
+        sidebar_layout.addWidget(self.settings_button)
         sidebar_layout.addSpacing(8)
         sidebar_layout.addWidget(self.session_list, 1)
+        sidebar_layout.addLayout(history_actions)
 
         chat_panel = QFrame(splitter)
         chat_panel.setObjectName("chatPanel")
@@ -153,6 +184,9 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(root)
 
         self.new_chat_button.clicked.connect(self._new_conversation)
+        self.settings_button.clicked.connect(self._open_settings)
+        self.delete_chat_button.clicked.connect(self._delete_current_conversation)
+        self.clear_history_button.clicked.connect(self._clear_history)
         self.session_list.currentItemChanged.connect(self._on_session_changed)
         self.message_input.send_requested.connect(self._send_message)
         self.send_button.clicked.connect(self._send_message)
@@ -171,6 +205,16 @@ class MainWindow(QMainWindow):
             }
             #primaryButton:hover, #sendButton:hover { background: #4b4cca; }
             #primaryButton:disabled, #sendButton:disabled { background: #9ca3af; }
+            #secondaryButton {
+                background: transparent; color: #d1d5db; border: 1px solid #374151;
+                border-radius: 8px; padding: 9px 14px;
+            }
+            #secondaryButton:hover { background: #1f2937; color: white; }
+            #secondaryButton:disabled { color: #6b7280; }
+            #dangerTextButton {
+                background: transparent; color: #9ca3af; border: none; padding: 6px;
+            }
+            #dangerTextButton:hover { color: #fca5a5; }
             #stopButton {
                 background: #ffffff; color: #b42318; border: 1px solid #f3b6b2;
                 border-radius: 8px; padding: 9px 14px;
@@ -207,7 +251,12 @@ class MainWindow(QMainWindow):
         self.message_input.setEnabled(not busy)
         self.send_button.setEnabled(not busy)
         self.new_chat_button.setEnabled(not busy)
+        self.settings_button.setEnabled(
+            not busy and self._settings is not None and self._settings_store is not None
+        )
         self.session_list.setEnabled(not busy)
+        self.delete_chat_button.setEnabled(not busy)
+        self.clear_history_button.setEnabled(not busy)
         self.stop_button.setEnabled(state is ChatUiState.STREAMING)
         self.status_label.setText(status_text)
 
@@ -239,6 +288,55 @@ class MainWindow(QMainWindow):
         self._refresh_conversations(conversation.id)
         self._load_conversation(conversation.id)
         self.message_input.setFocus()
+
+    @Slot()
+    def _open_settings(self) -> None:
+        if self._settings is None or self._settings_store is None or self.is_busy:
+            return
+        dialog = SettingsDialog(self._settings, self._settings_store, self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            QMessageBox.information(
+                self,
+                "设置已保存",
+                "设置已安全保存。请重启 AI_3D_Talker 使新模型配置生效。",
+            )
+
+    @Slot()
+    def _delete_current_conversation(self) -> None:
+        if self.is_busy or not self._current_conversation_id:
+            return
+        answer = QMessageBox.question(
+            self,
+            "删除当前对话",
+            "确定删除当前对话及其全部消息吗？此操作不可撤销。",
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        self._agent.delete_conversation(self._current_conversation_id)
+        remaining = self._agent.list_conversations()
+        conversation = (
+            self._agent.get_conversation(remaining[0].id)
+            if remaining
+            else self._agent.create_conversation()
+        )
+        self._refresh_conversations(conversation.id)
+        self._load_conversation(conversation.id)
+
+    @Slot()
+    def _clear_history(self) -> None:
+        if self.is_busy:
+            return
+        answer = QMessageBox.question(
+            self,
+            "清空全部记录",
+            "确定清空全部本地聊天记录吗？此操作不可撤销。",
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        self._agent.clear_conversations()
+        conversation = self._agent.create_conversation()
+        self._refresh_conversations(conversation.id)
+        self._load_conversation(conversation.id)
 
     @Slot(QListWidgetItem, QListWidgetItem)
     def _on_session_changed(

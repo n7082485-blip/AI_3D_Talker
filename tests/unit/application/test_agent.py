@@ -36,3 +36,13 @@ def test_agent_stream_persists_complete_assistant_reply() -> None:
     assert chunks[-1].is_final is True
     assert saved.messages[-1].role is MessageRole.ASSISTANT
     assert saved.messages[-1].content == "".join(chunk.content for chunk in chunks)
+
+
+def test_agent_can_clear_all_conversations() -> None:
+    agent = build_test_agent()
+    agent.create_conversation("A")
+    agent.create_conversation("B")
+
+    agent.clear_conversations()
+
+    assert agent.list_conversations() == ()

@@ -13,6 +13,7 @@ authors = [{ name = "AI_3D_Talker contributors" }]
 dependencies = [
     "fastapi>=0.115,<1",
     "httpx>=0.27,<1",
+    "keyring>=25,<27",
     "openai>=1,<3",
     "platformdirs>=4,<5",
     "pydantic-settings>=2,<3",

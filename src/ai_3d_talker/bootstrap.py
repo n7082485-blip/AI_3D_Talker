@@ -6,7 +6,7 @@ from ai_3d_talker.application import AgentFacade, ConversationService
 from ai_3d_talker.infrastructure.config import AppSettings, load_settings
 from ai_3d_talker.infrastructure.llm import build_llm_provider
 from ai_3d_talker.infrastructure.logging import configure_logging
-from ai_3d_talker.infrastructure.persistence import InMemoryConversationRepository
+from ai_3d_talker.infrastructure.persistence import SQLiteConversationRepository
 
 
 def build_agent(settings: AppSettings | None = None) -> AgentFacade:
@@ -23,6 +23,7 @@ def build_agent(settings: AppSettings | None = None) -> AgentFacade:
         secrets=[secret],
     )
     provider = build_llm_provider(active_settings)
-    repository = InMemoryConversationRepository()
+    database_path = active_settings.resolved_data_dir / "conversations.db"
+    repository = SQLiteConversationRepository(database_path)
     conversations = ConversationService(repository)
     return AgentFacade(provider, conversations)

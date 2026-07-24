@@ -41,6 +41,9 @@ class AgentFacade:
     def delete_conversation(self, conversation_id: str) -> bool:
         return self._conversations.delete(conversation_id)
 
+    def clear_conversations(self) -> None:
+        self._conversations.clear()
+
     def _conversation_lock(self, conversation_id: str) -> Lock:
         with self._locks_guard:
             return self._locks.setdefault(conversation_id, Lock())

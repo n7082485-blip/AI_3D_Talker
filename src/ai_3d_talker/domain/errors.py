@@ -52,3 +52,8 @@ class RequestCancelledError(AI3DTalkerError):
 class ConversationNotFoundError(AI3DTalkerError):
     code = "AI3D_CONVERSATION_NOT_FOUND"
     default_user_message = "没有找到该对话，可能已被删除。"
+
+
+class PersistenceError(AI3DTalkerError):
+    code = "AI3D_PERSISTENCE"
+    default_user_message = "本地数据读写失败，请检查磁盘空间或数据目录。"

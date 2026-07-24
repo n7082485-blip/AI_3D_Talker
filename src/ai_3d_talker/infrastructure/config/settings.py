@@ -10,6 +10,7 @@ from pydantic import Field, SecretStr, ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from ai_3d_talker.domain.errors import ConfigurationError
+from ai_3d_talker.infrastructure.config.user_store import UserSettingsStore
 
 
 class AppSettings(BaseSettings):
@@ -20,6 +21,7 @@ class AppSettings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
+        populate_by_name=True,
     )
 
     environment: Literal["development", "test", "production"] = Field(
@@ -73,7 +75,23 @@ def load_settings(env_file: str | Path = ".env") -> AppSettings:
     try:
         # BaseSettings accepts this documented runtime option, but its dataclass transform
         # does not expose the private constructor parameter to mypy.
-        return AppSettings(_env_file=env_file)  # type: ignore[call-arg]
+        environment_settings = AppSettings(_env_file=env_file)  # type: ignore[call-arg]
+        store = UserSettingsStore(environment_settings.resolved_data_dir)
+        user_values = store.load_values()
+        merged = environment_settings.model_dump()
+        for field_name, value in user_values.items():
+            if field_name not in environment_settings.model_fields_set:
+                merged[field_name] = value
+
+        selected_provider = str(merged.get("llm_provider", "mock")).strip().lower()
+        if (
+            selected_provider == "deepseek"
+            and "deepseek_api_key" not in environment_settings.model_fields_set
+        ):
+            stored_key = store.load_deepseek_api_key()
+            if stored_key:
+                merged["deepseek_api_key"] = SecretStr(stored_key)
+        return AppSettings.model_validate(merged)
     except ValidationError as error:
         raise ConfigurationError(
             f"Invalid application configuration: {error}",

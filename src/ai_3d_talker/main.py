@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 
 from ai_3d_talker.bootstrap import build_agent
 from ai_3d_talker.domain.errors import AI3DTalkerError
+from ai_3d_talker.infrastructure.config import UserSettingsStore, load_settings
 from ai_3d_talker.presentation.qt import MainWindow
 
 
@@ -22,7 +23,9 @@ def main() -> int:
     app.setFont(QFont("Microsoft YaHei UI", 10))
 
     try:
-        agent = build_agent()
+        settings = load_settings()
+        settings_store = UserSettingsStore(settings.resolved_data_dir)
+        agent = build_agent(settings)
     except AI3DTalkerError as error:
         QMessageBox.critical(
             None,
@@ -31,7 +34,7 @@ def main() -> int:
         )
         return 2
 
-    window = MainWindow(agent)
+    window = MainWindow(agent, settings=settings, settings_store=settings_store)
     window.show()
     return app.exec()
 

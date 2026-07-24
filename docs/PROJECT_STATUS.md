@@ -5,7 +5,7 @@
 ## 当前版本
 
 - 产品版本：0.1.0
-- 当前里程碑：M4 PySide6 桌面聊天界面（已完成）
+- 当前里程碑：M5 本地数据与安全设置（已完成）
 
 ## 已完成
 
@@ -35,13 +35,20 @@
 - 已实现停止生成、请求错误状态、线程安全退出和 Enter/Shift+Enter 操作。
 - 已完成真实 Windows 字体和布局视觉验收，并生成 README 产品截图。
 - M4 质量门禁通过：ruff、格式、mypy 和 18 个 pytest 测试。
+- 已实现带 schema version 的 SQLite 会话仓库和 WAL 模式。
+- 已验证 Agent 重建后可以恢复历史会话。
+- 已实现模型设置界面，API Key 进入 Windows Credential Manager。
+- 已实现单会话删除、全部历史清除和二次确认。
+- 已验证当前系统使用 Windows WinVaultKeyring 后端。
+- 已清理由测试配置缺陷产生的唯一测试会话记录。
+- M5 质量门禁通过：ruff、格式、mypy 和 25 个 pytest 测试。
 
 ## 已知限制
 
-- 当前已具备 Mock/DeepSeek 核心、API 和桌面窗口，尚未实现 SQLite 或 Web/PWA 界面。
+- 当前已具备可持久化 Windows 产品和共享 API，尚未实现 Web/PWA 界面与安装包。
 - 当前 Codex 进程未继承 Git PATH，工程操作暂时使用 Git 的绝对路径。
 - 尚未创建远端 GitHub 仓库；在 V1 功能和 README 达到展示标准前不推送。
 
 ## 下一里程碑
 
-M5：SQLite 历史记录、设置界面、数据迁移和产品打磨。
+M6：响应式 Web/PWA 客户端，复用 `/api/v1` 服务并完成手机尺寸验收。

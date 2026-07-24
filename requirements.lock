@@ -15,6 +15,8 @@ anyio==4.14.2
     #   openai
     #   starlette
     #   watchfiles
+backports-tarfile==1.2.0
+    # via jaraco-context
 build==1.5.0
     # via pip-tools
 certifi==2026.7.22
@@ -63,12 +65,26 @@ idna==3.18
     #   anyio
     #   httpx
     #   httpx2
+importlib-metadata==9.0.0
+    # via keyring
 iniconfig==2.3.0
     # via pytest
+jaraco-classes==3.4.0
+    # via keyring
+jaraco-context==6.1.2
+    # via keyring
+jaraco-functools==4.6.0
+    # via keyring
 jiter==0.16.0
     # via openai
+keyring==25.7.0
+    # via ai-3d-talker (pyproject.toml)
 librt==0.13.0
     # via mypy
+more-itertools==11.1.0
+    # via
+    #   jaraco-classes
+    #   jaraco-functools
 mypy==1.20.2
     # via ai-3d-talker (pyproject.toml)
 mypy-extensions==1.1.0
@@ -127,6 +143,8 @@ python-dotenv==1.2.2
     # via
     #   pydantic-settings
     #   uvicorn
+pywin32-ctypes==0.2.3
+    # via keyring
 pyyaml==6.0.3
     # via uvicorn
 ruff==0.16.0
@@ -182,6 +200,8 @@ websockets==16.1.1
     # via uvicorn
 wheel==0.47.0
     # via pip-tools
+zipp==4.1.0
+    # via importlib-metadata
 
 # The following packages are considered to be unsafe in a requirements file:
 # pip
