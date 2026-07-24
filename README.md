@@ -14,7 +14,7 @@ AI_3D_Talker 是一个面向 Windows、Web 和移动端的可扩展 AI 助手项
 - Python 版本：3.10.10
 - 工程布局：`src` layout
 - 已完成：Mock/DeepSeek、AgentFacade、FastAPI、PySide6、SQLite、安全设置和 Web/PWA
-- 质量门禁：Python 26 项测试，TypeScript 类型检查、ESLint、生产构建和 SSR 测试
+- 质量门禁：Python 28 项测试、80% 分支覆盖率，TypeScript、ESLint、生产构建和 SSR 测试
 - 已交付：Windows x64 便携包、SHA-256 校验、跨栈 CI 与标签发布工作流
 - 下一步：公开 GitHub 仓库、在线演示认证层与 V1 正式版本
 - 项目进度：见 `docs/PROJECT_STATUS.md`
@@ -72,6 +72,9 @@ Set-ExecutionPolicy -Scope Process Bypass
 - 用户指南：`docs/USER_GUIDE.md`
 - 项目状态：`docs/PROJECT_STATUS.md`
 - 发布流程：`docs/RELEASE.md`
+- 简历与答辩素材：`docs/PORTFOLIO.md`
+
+参与开发前请阅读 `CONTRIBUTING.md`；安全问题请按 `SECURITY.md` 私密报告。
 
 ## License
 

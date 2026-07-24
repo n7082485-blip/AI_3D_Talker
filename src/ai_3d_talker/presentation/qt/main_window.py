@@ -371,8 +371,11 @@ class MainWindow(QMainWindow):
         worker.completed.connect(self._on_completed)
         worker.cancelled.connect(self._on_cancelled)
         worker.failed.connect(self._on_failed)
+        # Queue worker destruction while its own event loop still exists. Deferring
+        # this until QThread.finished can leave a short teardown race under slower
+        # instrumentation such as coverage.py.
+        worker.finished.connect(worker.deleteLater)
         worker.finished.connect(thread.quit, Qt.ConnectionType.DirectConnection)
-        thread.finished.connect(worker.deleteLater)
         thread.finished.connect(self._on_thread_finished)
         thread.finished.connect(thread.deleteLater)
 
@@ -408,6 +411,11 @@ class MainWindow(QMainWindow):
 
     @Slot()
     def _on_thread_finished(self) -> None:
+        # QThread.finished may reach the GUI event loop just before the native
+        # thread has completed its final cleanup. Waiting here prevents tests or a
+        # fast-closing window from destroying the parent QThread too early.
+        if self._active_thread is not None:
+            self._active_thread.wait()
         self._active_thread = None
         self._active_worker = None
         self._stream_bubble = None

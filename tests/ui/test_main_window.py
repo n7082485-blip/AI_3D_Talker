@@ -55,3 +55,5 @@ def test_main_window_can_cancel_stream(qtbot: QtBot) -> None:
     qtbot.waitUntil(lambda: not window.is_busy, timeout=5_000)
 
     assert "停止" in window.status_label.text()
+    assert window._active_thread is None
+    assert window._active_worker is None

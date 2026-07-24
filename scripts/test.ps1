@@ -20,7 +20,10 @@ try {
     Invoke-QualityCheck -Arguments @("-m", "ruff", "check", "src", "tests")
     Invoke-QualityCheck -Arguments @("-m", "ruff", "format", "--check", "src", "tests")
     Invoke-QualityCheck -Arguments @("-m", "mypy", "src", "tests")
-    Invoke-QualityCheck -Arguments @("-m", "pytest", "-m", "not live_api")
+    Invoke-QualityCheck -Arguments @(
+        "-m", "pytest", "-m", "not live_api",
+        "--cov=ai_3d_talker", "--cov-branch", "--cov-report=term-missing:skip-covered"
+    )
 }
 finally {
     Pop-Location

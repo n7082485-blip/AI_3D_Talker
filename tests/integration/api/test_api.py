@@ -59,3 +59,30 @@ def test_streaming_chat_uses_sse_and_persists_reply() -> None:
         conversation_id = start_event["conversation_id"]
         conversation = client.get(f"/api/v1/conversations/{conversation_id}").json()
         assert len(conversation["messages"]) == 2
+
+
+def test_openapi_contract_exposes_versioned_chat_endpoints() -> None:
+    with build_client() as client:
+        response = client.get("/openapi.json")
+
+    assert response.status_code == 200
+    document = response.json()
+    assert document["info"]["title"] == "AI_3D_Talker API"
+    assert "/api/v1/chat" in document["paths"]
+    stream_operation = document["paths"]["/api/v1/chat/stream"]["post"]
+    assert "text/event-stream" in stream_operation["responses"]["200"]["content"]
+
+
+def test_local_web_origin_is_allowed_by_cors() -> None:
+    with build_client() as client:
+        response = client.options(
+            "/api/v1/chat/stream",
+            headers={
+                "Origin": "http://localhost:3000",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://localhost:3000"

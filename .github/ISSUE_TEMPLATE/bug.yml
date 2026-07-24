@@ -1,0 +1,36 @@
+name: Bug report
+description: 报告可复现的产品缺陷
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: 请勿粘贴 API Key、完整日志、聊天数据库或个人数据。
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么？预期行为是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: "1. 启动…\n2. 点击…\n3. 观察到…"
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: 客户端
+      options: [Windows/PySide6, Web/PWA, 手机浏览器, API]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本与系统
+      placeholder: "v0.1.0 / Windows 11 x64"
+    validations:
+      required: true

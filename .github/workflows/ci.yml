@@ -26,7 +26,7 @@ jobs:
       - name: Mypy
         run: python -m mypy src tests
       - name: Pytest
-        run: python -m pytest -m "not live_api"
+        run: python -m pytest -m "not live_api" --cov=ai_3d_talker --cov-branch --cov-report=term-missing:skip-covered
 
   web-quality:
     runs-on: ubuntu-latest

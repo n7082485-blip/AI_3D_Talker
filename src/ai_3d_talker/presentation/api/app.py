@@ -105,7 +105,18 @@ def create_app(agent: AgentFacade | None = None, settings: AppSettings | None = 
         reply = active_agent.chat(body.message, body.conversation_id)
         return ChatOutput.from_application(reply)
 
-    @app.post("/api/v1/chat/stream")
+    @app.post(
+        "/api/v1/chat/stream",
+        response_class=StreamingResponse,
+        responses={
+            status.HTTP_200_OK: {
+                "description": (
+                    "Server-sent events containing start, chunk, done, or error records."
+                ),
+                "content": {"text/event-stream": {"schema": {"type": "string"}}},
+            }
+        },
+    )
     def stream_chat(body: ChatInput) -> StreamingResponse:
         conversation_id = body.conversation_id
         if conversation_id is None:

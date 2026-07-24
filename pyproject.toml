@@ -68,5 +68,6 @@ source = ["ai_3d_talker"]
 branch = true
 
 [tool.coverage.report]
+fail_under = 78
 show_missing = true
 skip_covered = true

@@ -1,0 +1,24 @@
+name: Feature request
+description: 提议与产品路线一致的能力
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 用户问题
+      description: 谁在什么场景遇到了什么问题？
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期望结果
+      description: 描述可验证的结果，不必预设具体实现。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 范围与取舍
+      description: 说明与 ASR、TTS、LLM、Agent、Web 或 Unity 路线的关系。
