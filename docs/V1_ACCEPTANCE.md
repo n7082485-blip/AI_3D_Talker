@@ -25,6 +25,7 @@
 - Windows GUI 字体、布局、流式回复、停止生成：通过。
 - 1440×900 桌面 Web：通过。
 - 390×844 手机视口：无横向溢出，侧栏开合通过。
+- Web 局域网入口：显式绑定 `0.0.0.0`，可供同一可信网络中的手机访问。
 - FastAPI 健康检查、CORS、中文 SSE：通过。
 - PyInstaller EXE 隐藏启动 3 秒：通过。
 - EXE FileVersion/ProductVersion：1.0.0。

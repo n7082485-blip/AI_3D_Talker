@@ -74,7 +74,7 @@ API Key 通过系统凭据库保存，不会写入项目、`settings.json` 或�
 ## 手机浏览器（同一局域网）
 
 1. 电脑和手机连接同一个可信 Wi-Fi。
-2. 电脑运行 `.\scripts\run_api_lan.ps1` 和 `.\scripts\run_web.ps1`。
+2. 电脑运行 `.\scripts\run_api_lan.ps1` 和 `.\scripts\run_web_lan.ps1`。
 3. 查询电脑局域网 IPv4 地址，例如 `192.168.1.20`。
 4. 手机访问 `http://电脑IP:3000`。
 5. 在网页侧栏将 Agent 地址改为 `http://电脑IP:8000` 并连接。

@@ -76,7 +76,7 @@ Python 质量门禁、TypeScript 类型检查、ESLint、生产构建和服务�
 ## 启动说明
 
 `run.ps1` 启动 PySide6 Windows 客户端；`run_api.ps1` 启动仅本机可访问的共享 API；
-`run_api_lan.ps1` 只用于同一可信局域网中的手机测试。
+`run_api_lan.ps1` 和 `run_web_lan.ps1` 只用于同一可信局域网中的手机测试。
 
 ## Windows 发布构建
 
