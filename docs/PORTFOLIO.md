@@ -20,7 +20,7 @@ AI_3D_Talker 是一个面向 Windows、Web 和手机 PWA 的多端 AI 助手平�
 - 3 类客户端形态：Windows、桌面 Web、手机 PWA。
 - 2 个 LLM Provider：DeepSeek 与离线 Mock。
 - 版本化 `/api/v1` API，支持 SSE 流式响应与 OpenAPI 契约。
-- 28 项 Python 自动化测试，覆盖领域、应用、数据库、API 和 Qt UI。
+- 29 项 Python 自动化测试，覆盖领域、应用、数据库、API、版本元数据和 Qt UI。
 - 1440×900 与 390×844 真实浏览器响应式验收。
 - Windows 便携包、SHA-256、PR CI 和标签自动 Release。
 

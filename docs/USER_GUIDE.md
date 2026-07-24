@@ -1,5 +1,18 @@
 # AI_3D_Talker V1 用户指南
 
+## 最快体验 V1.0.0
+
+1. 解压 `AI_3D_Talker-v1.0.0-windows-x64.zip`，不要只拖出单个 EXE。
+2. 进入解压后的 `AI_3D_Talker` 文件夹。
+3. 双击 `AI_3D_Talker.exe`。
+4. 保持默认 Mock 模式，在输入框输入消息并发送。
+
+Mock 模式完全离线、不需要 API Key，适合先体验界面、流式回复、停止生成、会话切换和
+历史记录。聊天记录保存在 Windows 用户数据目录，不写入解压目录。
+
+如果 Windows SmartScreen 提示“未知发布者”，原因是当前个人项目没有商业代码签名证书。
+请确认文件来自本项目，并可先用同目录 `.sha256` 文件核对下载包完整性。
+
 ## 启动 Windows 客户端
 
 ```powershell
@@ -20,6 +33,9 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 API Key 通过系统凭据库保存，不会写入项目、`settings.json` 或聊天数据库。系统环境变量
 和项目 `.env` 的优先级高于界面设置，适合开发和自动化部署。
+
+不要把 DeepSeek API Key 发到聊天、Issue、截图或 GitHub。V1 的自动测试使用模拟客户端，
+不会消耗真实 API 额度；实际 DeepSeek 对话需要你自己的有效 Key 和可用模型名称。
 
 ## 会话历史
 

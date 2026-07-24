@@ -41,6 +41,9 @@ try {
     $bundleRoot = Join-Path $releaseRoot "AI_3D_Talker"
     Copy-Item -LiteralPath (Join-Path $projectRoot "README.md") -Destination $bundleRoot
     Copy-Item -LiteralPath (Join-Path $projectRoot "LICENSE") -Destination $bundleRoot
+    Copy-Item `
+        -LiteralPath (Join-Path $projectRoot "docs\USER_GUIDE.md") `
+        -Destination (Join-Path $bundleRoot "使用说明.md")
 
     if (-not $SkipSmokeTest) {
         $smokeData = Join-Path $projectRoot "work\package-smoke-data"

@@ -11,8 +11,8 @@
 预期产物：
 
 ```text
-release/AI_3D_Talker-v0.1.0-windows-x64.zip
-release/AI_3D_Talker-v0.1.0-windows-x64.zip.sha256
+release/AI_3D_Talker-v1.0.0-windows-x64.zip
+release/AI_3D_Talker-v1.0.0-windows-x64.zip.sha256
 ```
 
 便携包解压后运行 `AI_3D_Talker.exe`。不要只复制单个 EXE；`_internal` 目录包含运行所需
@@ -22,7 +22,7 @@ release/AI_3D_Talker-v0.1.0-windows-x64.zip.sha256
 
 1. 更新 `pyproject.toml`、`src/ai_3d_talker/__init__.py` 和 Windows 版本资源。
 2. 运行完整测试与本地打包。
-3. 提交版本变更并创建形如 `v0.1.0` 的 Git 标签。
+3. 提交版本变更并创建形如 `v1.0.0` 的 Git 标签。
 4. 推送标签后，GitHub Actions 会重建便携包并创建 GitHub Release。
 
 普通 push/PR 的 `quality` 工作流会分别执行 Python、Web 和 Windows 打包任务。发布工作流

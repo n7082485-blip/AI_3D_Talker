@@ -1,7 +1,7 @@
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(0, 1, 0, 0),
-    prodvers=(0, 1, 0, 0),
+    filevers=(1, 0, 0, 0),
+    prodvers=(1, 0, 0, 0),
     mask=0x3F,
     flags=0x0,
     OS=0x40004,
@@ -16,12 +16,12 @@ VSVersionInfo(
         [
           StringStruct(u'CompanyName', u'AI_3D_Talker contributors'),
           StringStruct(u'FileDescription', u'AI_3D_Talker desktop assistant'),
-          StringStruct(u'FileVersion', u'0.1.0'),
+          StringStruct(u'FileVersion', u'1.0.0'),
           StringStruct(u'InternalName', u'AI_3D_Talker'),
           StringStruct(u'LegalCopyright', u'MIT License'),
           StringStruct(u'OriginalFilename', u'AI_3D_Talker.exe'),
           StringStruct(u'ProductName', u'AI_3D_Talker'),
-          StringStruct(u'ProductVersion', u'0.1.0'),
+          StringStruct(u'ProductVersion', u'1.0.0'),
         ],
       )
     ]),
