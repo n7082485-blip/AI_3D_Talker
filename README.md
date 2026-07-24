@@ -7,11 +7,14 @@ AI_3D_Talker 是一个面向 Windows、Web 和移动端的可扩展 AI 助手项
 FastAPI 服务、PySide6 Windows 客户端、流式对话和本地会话历史。Web 与手机端将在
 共享 API 稳定后通过 PWA 客户端交付，不重复实现核心业务逻辑。
 
+![AI_3D_Talker Windows desktop preview](assets/screenshots/desktop-v0.1.png)
+
 ## 当前状态
 
 - Python 版本：3.10.10
 - 工程布局：`src` layout
-- 本轮目标：M0 环境审计与 M1 项目骨架
+- 已完成：Mock/DeepSeek Provider、AgentFacade、FastAPI 和 PySide6 流式聊天界面
+- 下一步：SQLite 历史记录、设置界面和 Web/PWA 客户端
 - 项目进度：见 `docs/PROJECT_STATUS.md`
 
 ## 开发环境

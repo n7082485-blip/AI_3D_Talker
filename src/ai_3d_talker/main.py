@@ -1,13 +1,39 @@
-"""Application composition root.
+"""Windows desktop application composition root."""
 
-The real GUI and service objects will be assembled here in later milestones.
-"""
+from __future__ import annotations
+
+import sys
+
+from PySide6.QtGui import QFont
+from PySide6.QtWidgets import QApplication, QMessageBox
+
+from ai_3d_talker.bootstrap import build_agent
+from ai_3d_talker.domain.errors import AI3DTalkerError
+from ai_3d_talker.presentation.qt import MainWindow
 
 
 def main() -> int:
-    """Run the current engineering bootstrap."""
-    print("AI_3D_Talker engineering bootstrap is ready.")
-    return 0
+    """Create dependencies and run the PySide6 event loop."""
+    existing_app = QApplication.instance()
+    app = existing_app if isinstance(existing_app, QApplication) else QApplication(sys.argv)
+    app.setApplicationName("AI_3D_Talker")
+    app.setOrganizationName("AI_3D_Talker")
+    app.setStyle("Fusion")
+    app.setFont(QFont("Microsoft YaHei UI", 10))
+
+    try:
+        agent = build_agent()
+    except AI3DTalkerError as error:
+        QMessageBox.critical(
+            None,
+            f"启动失败 · {error.code}",
+            error.user_message,
+        )
+        return 2
+
+    window = MainWindow(agent)
+    window.show()
+    return app.exec()
 
 
 if __name__ == "__main__":

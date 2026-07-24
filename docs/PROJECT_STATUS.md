@@ -5,7 +5,7 @@
 ## 当前版本
 
 - 产品版本：0.1.0
-- 当前里程碑：M3 Agent 与共享 API（已完成）
+- 当前里程碑：M4 PySide6 桌面聊天界面（已完成）
 
 ## 已完成
 
@@ -30,13 +30,18 @@
 - 已实现 `/api/v1` 健康、会话和聊天接口及 OpenAPI 文档。
 - 已增加本地 API 运行脚本并完成真实进程 HTTP 冒烟测试。
 - M3 质量门禁通过：ruff、格式、mypy 和 14 个 pytest 测试。
+- 已实现 Windows 原生主窗口、会话侧栏、消息气泡和输入组件。
+- 已通过 Qt worker-object 模式实现非阻塞流式回复。
+- 已实现停止生成、请求错误状态、线程安全退出和 Enter/Shift+Enter 操作。
+- 已完成真实 Windows 字体和布局视觉验收，并生成 README 产品截图。
+- M4 质量门禁通过：ruff、格式、mypy 和 18 个 pytest 测试。
 
 ## 已知限制
 
-- 当前已具备 Mock/DeepSeek 核心和 API，尚未实现桌面窗口或 Web/PWA 界面。
+- 当前已具备 Mock/DeepSeek 核心、API 和桌面窗口，尚未实现 SQLite 或 Web/PWA 界面。
 - 当前 Codex 进程未继承 Git PATH，工程操作暂时使用 Git 的绝对路径。
 - 尚未创建远端 GitHub 仓库；在 V1 功能和 README 达到展示标准前不推送。
 
 ## 下一里程碑
 
-M4：非阻塞 PySide6 桌面聊天窗口、流式显示、取消和错误状态。
+M5：SQLite 历史记录、设置界面、数据迁移和产品打磨。

@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Literal
 
 from platformdirs import user_data_path
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from ai_3d_talker.domain.errors import ConfigurationError
@@ -70,6 +70,12 @@ class AppSettings(BaseSettings):
 
 def load_settings(env_file: str | Path = ".env") -> AppSettings:
     """Load settings from process environment and an optional local env file."""
-    # BaseSettings accepts this documented runtime option, but its dataclass transform
-    # does not expose the private constructor parameter to mypy.
-    return AppSettings(_env_file=env_file)  # type: ignore[call-arg]
+    try:
+        # BaseSettings accepts this documented runtime option, but its dataclass transform
+        # does not expose the private constructor parameter to mypy.
+        return AppSettings(_env_file=env_file)  # type: ignore[call-arg]
+    except ValidationError as error:
+        raise ConfigurationError(
+            f"Invalid application configuration: {error}",
+            user_message="配置文件格式或数值无效，请检查 .env 后重试。",
+        ) from error

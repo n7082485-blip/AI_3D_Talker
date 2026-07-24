@@ -28,3 +28,12 @@ def test_deepseek_requires_secret_and_model(
 
     with pytest.raises(ConfigurationError, match="DEEPSEEK_API_KEY"):
         settings.validate_selected_provider()
+
+
+def test_invalid_environment_value_becomes_project_error(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("DEEPSEEK_TIMEOUT_SECONDS", "not-a-number")
+
+    with pytest.raises(ConfigurationError, match="Invalid application configuration"):
+        load_settings(tmp_path / "missing.env")
