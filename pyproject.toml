@@ -22,6 +22,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+    "httpx2>=2.9,<3",
     "mypy>=1.14,<2",
     "pip-tools>=7.4,<8",
     "pytest>=8,<10",
@@ -34,6 +35,7 @@ build = ["pyinstaller>=6,<7"]
 
 [project.scripts]
 ai-3d-talker = "ai_3d_talker.main:main"
+ai-3d-talker-api = "ai_3d_talker.presentation.api.server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

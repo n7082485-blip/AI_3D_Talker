@@ -5,7 +5,7 @@
 ## 当前版本
 
 - 产品版本：0.1.0
-- 当前里程碑：M2 配置、日志与 LLM 契约（已完成）
+- 当前里程碑：M3 Agent 与共享 API（已完成）
 
 ## 已完成
 
@@ -24,13 +24,19 @@
 - 已实现滚动日志和 API Key 脱敏过滤器。
 - 已建立稳定错误代码体系。
 - M2 质量门禁通过：ruff、格式、mypy 和 8 个 pytest 测试。
+- 已实现不可变 Conversation 聚合、线程安全内存仓库和 ConversationService。
+- 已实现供桌面、API 和未来客户端共用的 AgentFacade。
+- 已实现 DeepSeek OpenAI 兼容适配器、流式输出和错误映射。
+- 已实现 `/api/v1` 健康、会话和聊天接口及 OpenAPI 文档。
+- 已增加本地 API 运行脚本并完成真实进程 HTTP 冒烟测试。
+- M3 质量门禁通过：ruff、格式、mypy 和 14 个 pytest 测试。
 
 ## 已知限制
 
-- 当前只有工程引导入口，尚未实现 LLM 契约、API、桌面窗口或 Web/PWA 界面。
+- 当前已具备 Mock/DeepSeek 核心和 API，尚未实现桌面窗口或 Web/PWA 界面。
 - 当前 Codex 进程未继承 Git PATH，工程操作暂时使用 Git 的绝对路径。
 - 尚未创建远端 GitHub 仓库；在 V1 功能和 README 达到展示标准前不推送。
 
 ## 下一里程碑
 
-M3：会话服务、AgentFacade、DeepSeek Provider 和 FastAPI 服务接口。
+M4：非阻塞 PySide6 桌面聊天窗口、流式显示、取消和错误状态。

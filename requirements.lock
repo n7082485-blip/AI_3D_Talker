@@ -11,6 +11,7 @@ annotated-types==0.8.0
 anyio==4.14.2
     # via
     #   httpx
+    #   httpx2
     #   openai
     #   starlette
     #   watchfiles
@@ -43,19 +44,25 @@ fastapi==0.139.2
 h11==0.16.0
     # via
     #   httpcore
+    #   httpcore2
     #   uvicorn
 httpcore==1.0.9
     # via httpx
+httpcore2==2.9.1
+    # via httpx2
 httptools==0.8.0
     # via uvicorn
 httpx==0.28.1
     # via
     #   ai-3d-talker (pyproject.toml)
     #   openai
+httpx2==2.9.1
+    # via ai-3d-talker (pyproject.toml)
 idna==3.18
     # via
     #   anyio
     #   httpx
+    #   httpx2
 iniconfig==2.3.0
     # via pytest
 jiter==0.16.0
@@ -143,12 +150,17 @@ tomli==2.4.1
     #   pytest
 tqdm==4.69.0
     # via openai
+truststore==0.10.4
+    # via
+    #   httpcore2
+    #   httpx2
 typing-extensions==4.16.0
     # via
     #   ai-3d-talker (pyproject.toml)
     #   anyio
     #   exceptiongroup
     #   fastapi
+    #   httpx2
     #   mypy
     #   openai
     #   pydantic

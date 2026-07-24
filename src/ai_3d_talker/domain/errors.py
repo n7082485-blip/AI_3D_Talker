@@ -47,3 +47,8 @@ class CapabilityNotSupportedError(ProviderError):
 class RequestCancelledError(AI3DTalkerError):
     code = "AI3D_CANCELLED"
     default_user_message = "请求已取消。"
+
+
+class ConversationNotFoundError(AI3DTalkerError):
+    code = "AI3D_CONVERSATION_NOT_FOUND"
+    default_user_message = "没有找到该对话，可能已被删除。"

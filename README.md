@@ -25,6 +25,15 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\run.ps1
 ```
 
+启动本地共享 API：
+
+```powershell
+.\scripts\run_api.ps1
+```
+
+启动后可访问 `http://127.0.0.1:8000/docs` 查看交互式 API 文档。服务默认只监听本机，
+未加入身份认证前不得直接暴露到公网。
+
 不得提交 `.env`、本地数据库、日志或模型权重。DeepSeek 配置请从 `.env.example` 创建
 本地 `.env`，真实 API 测试默认不会运行。
 

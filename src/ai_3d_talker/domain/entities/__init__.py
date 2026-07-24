@@ -9,12 +9,14 @@ from ai_3d_talker.domain.entities.chat import (
     ProviderCapabilities,
     TokenUsage,
 )
+from ai_3d_talker.domain.entities.conversation import Conversation
 
 __all__ = [
     "ChatChunk",
     "ChatMessage",
     "ChatRequest",
     "ChatResponse",
+    "Conversation",
     "MessageRole",
     "ProviderCapabilities",
     "TokenUsage",

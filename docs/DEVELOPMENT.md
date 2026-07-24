@@ -44,6 +44,16 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 当前 M1 只输出工程引导状态；正式 GUI 将在后续里程碑实现。
 
+## 本地 API
+
+```powershell
+.\scripts\run_api.ps1
+```
+
+- 健康检查：`GET http://127.0.0.1:8000/api/v1/health`
+- API 文档：`http://127.0.0.1:8000/docs`
+- 当前只监听 `127.0.0.1`，公网部署必须先完成认证、限流、CORS 和 HTTPS。
+
 ## 依赖管理
 
 直接依赖在 `pyproject.toml` 中维护，经过解析的完整版本写入 `requirements.lock`。修改
