@@ -24,7 +24,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "httpx2>=2.9,<3",
-    "mypy>=1.14,<2",
+    "mypy>=1.14,<3",
     "pip-tools>=7.4,<8",
     "pytest>=8,<10",
     "pytest-cov>=6,<8",
